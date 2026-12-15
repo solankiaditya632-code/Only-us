@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Only Us",
+    "slug": "only-us",
+    "scheme": "onlyus",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Only Us uses your camera when you choose to take and share a photo.",
+        "NSPhotoLibraryUsageDescription": "Only Us accesses photos you choose to share.",
+        "NSLocationWhenInUseUsageDescription": "Only Us shares your location with your connected partner only when you turn on location sharing."
+      }
+    },
+    "android": {
+      "permissions": [
+        "CAMERA",
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      ["expo-camera", {
+        "cameraPermission": "Allow Only Us to use the camera when you choose to take a photo."
+      }],
+      ["expo-location", {
+        "locationWhenInUsePermission": "Allow Only Us to share your location with your connected partner when you turn it on."
+      }]
+    ]
+  }
+}

@@ -26,3 +26,33 @@ jobs:
           git add -A
           git commit -m "Extract Only Us app source" || echo "Nothing to commit"
           git push
+
+name: Extract Only Us project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: |
+          unzip -o only-us-project.zip -d extracted
+          PROJECT_DIR="$(dirname "$(find extracted -name package.json -print -quit)")"
+          test -f "$PROJECT_DIR/package.json"
+          cp -a "$PROJECT_DIR"/. .
+          rm -rf extracted only-us-project.zip
+
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Only Us project"
+          git push
